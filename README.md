@@ -4,7 +4,9 @@
 $$
  c=0.5001,\qquad a=0.854.
 $$
-There is an array of deterministic masks of the **exact** prescribed sizes for which the probability of infinitely many visits to zero is positive. In particular this is a counterexample above one half, in the strict parameter range in the question. **Complementary positive result.** For $0.503\le c<3/4$ every allowed $a$ and every deterministic array give almost sure escape, even if the exact size prescription is relaxed to $k_n/n\to c$. This improves the previously proposed uniform sufficient threshold of $0.51$. The optimal boundary is still open.
+There is an array of deterministic masks of the **exact** prescribed sizes for which the probability of infinitely many visits to zero is positive. In particular this is a counterexample above one half, in the strict parameter range in the question.
+
+**Complementary positive result.** For $0.5018\le c<3/4$ every allowed $a$ and every deterministic array give almost sure escape, even if the exact size prescription is relaxed to $k_n/n\to c$. This improves the previously proposed uniform sufficient threshold of $0.51$. The optimal boundary is still open.
 
 The first sign is fair. At time $n+1$ the walk copies a uniformly selected sign in $A_n\subset[1,n]$ with probability $(1+a)/2$ and flips it otherwise, using fresh randomness. Thus the conditional mean is $a/k_n$ times the sum on $A_n$, where $k_n=\max(1,\lfloor cn\rfloor)$. Write $S_n$ for the sum of all signs so far.
 
@@ -32,7 +34,9 @@ to the twentieth power. See [the exact arithmetic check](verify.py). No numerica
 
 ## Why the positive result stops short of the example
 
-The [escape argument](escape.md) bounds the fraction of total response carried by every mask. At a hypothetical sequence of record lows, all earlier times impose a prefix constraint on which updates could have carried substantial mass. A [two-variable potential](control.md) gives an explicit lower bound with this constraint. The final numerical inequalities have a [rational check](check_control.py). The passage from uniform positive mass to almost sure escape uses [Qian's stopped coupling](https://github.com/OpenRSI-Foundation/physics-commons/issues/10033). In the counterexample the response fraction of a rolling L update can be arbitrarily small. The fixed-stage comparison already shows why uniform positivity fails there.
+The [weighted escape argument](weighted/escape.md) bounds the fraction of total response carried by every mask. At a hypothetical sequence of record lows, all earlier times impose a prefix constraint on which updates could have carried substantial mass. A [weighted potential](weighted/control.md) exploits this constraint. The final numerical inequalities have a [rational check](weighted/check_control.py). A shorter proof for $c\ge0.503$ uses the [ordinary record](escape.md), a [simpler potential](control.md) and its [arithmetic check](check_control.py).
+
+The passage from uniform positive mass to almost sure escape uses [Qian's stopped coupling](https://github.com/OpenRSI-Foundation/physics-commons/issues/10033). In the counterexample the response fraction of a rolling L update can be arbitrarily small. The fixed-stage comparison already shows why uniform positivity fails there.
 
 See the [research record](log.md) for prior contributions, tests and scope. This is an existence proof. Waiting for the changes of scale in a direct simulation would be impractical.
 
